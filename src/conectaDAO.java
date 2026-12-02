@@ -40,7 +40,7 @@ public class conectaDAO {
 
         try {
 
-            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11", usuario, senha);
+            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?useSSL=false", usuario, senha);
 
         } catch (SQLException erro){
             JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
