@@ -15,6 +15,6 @@ O projeto faz parte da UC11 – Gerenciar a configuração e versionamento de so
 
 ## Como executar
 
-1. Crie o banco `uc11` no MySQL e importe nele o script do banco.
+1. Execute no MySQL o script `banco/uc11.sql`: ele cria o banco `uc11` e a tabela `produtos` com alguns itens.
 2. Se o seu MySQL tiver senha, copie o arquivo `db.properties.exemplo` com o nome `db.properties` e preencha o usuário e a senha. Esse arquivo fica fora do Git. Sem ele, o sistema conecta como `root` sem senha.
 3. Abra o projeto no NetBeans e execute: a tela principal é a de cadastro (`cadastroVIEW`).
