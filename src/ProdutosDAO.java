@@ -95,6 +95,34 @@ public class ProdutosDAO {
         }
     }
 
+    // Igual ao listarProdutos, mas traz so os produtos com status "Vendido"
+    public ArrayList<ProdutosDTO> listarProdutosVendidos(){
+
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return listagem;
+        }
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = 'Vendido'";
+
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                listagem.add(produto);
+            }
+            conn.close();
+        } catch (SQLException erro) {
+            System.out.println("Erro ao listar produtos vendidos: " + erro.getMessage());
+        }
+        return listagem;
+    }
+
 
 }
 
